@@ -339,8 +339,19 @@
       state.vault = window.__VAULT__;
       return Promise.resolve(state.vault);
     }
-    return fetch("assets/vault.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("vault load failed"); return r.json(); })
+    /* 密文存放在秘密 Gist，每日自动更新；网站打开时取最新版。
+       取不到时回退到站内 assets/vault.json（上次推送的版本）。 */
+    var gistUrl = "https://gist.githubusercontent.com/huntersui/" +
+      "6df86fdada1db7ac1ff8bc1bc4f002e4/raw/vault.json?t=" +
+      Math.floor(Date.now() / 60000);
+    function tryFetch(url) {
+      return fetch(url, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("vault load failed");
+        return r.json();
+      });
+    }
+    return tryFetch(gistUrl)
+      .catch(function () { return tryFetch("assets/vault.json"); })
       .then(function (v) { state.vault = v; return v; });
   }
 
