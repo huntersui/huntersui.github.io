@@ -284,6 +284,50 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .w-enter{padding:0 38px;width:min(320px,84vw)}
   .gate-card{padding:38px 24px 30px}
 }
+/* ============ 电脑宽屏横版（≥1024px；手机/平板保持单列） ============ */
+@media (min-width:1024px){
+  .wrap{max-width:1280px;padding:0 40px}
+  .topbar-in{min-height:66px}
+  .hero{padding:50px 0 10px}
+  .hero-date{font-size:64px}
+  .hero-meta{font-size:15px}
+  /* 五板块状态条一排铺开，五等分 */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+  .timeline li{justify-content:center;padding:10px 12px;font-size:14.5px;border-radius:12px;min-height:46px}
+  /* 今日要点 3 列卡片 */
+  .highlights{padding:24px 26px 22px}
+  .highlights ol{grid-template-columns:repeat(3,1fr);gap:16px}
+  .highlights li{border:1px solid var(--line);border-radius:10px;padding:17px 18px;
+    background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+  .hl-text{font-size:17px}
+  .tabs{margin-top:34px}
+  .section{padding-top:38px}
+  .section-title{font-size:28px}
+  .edition-head{margin-top:30px}
+  /* 资讯条目双列卡片网格（全球/AI/GitHub 通用） */
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:21px 23px;transition:border-color .25s ease}
+  .item:hover{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+  .item-title{font-size:18.5px}
+  .pending{margin-top:16px}
+  /* 归档：搜索框限宽 + 日期卡双列；搜索结果双列 */
+  .search-box{max-width:720px}
+  .day-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .day-list li{display:flex}
+  .day-card{flex:1;margin-bottom:0}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .footer{margin-top:64px}
+  /* 欢迎页宽屏：金框外扩、标题再放大，保持居中 */
+  .welcome::after{inset:22px}
+  .w-title{font-size:clamp(72px,7.2vw,104px)}
+}
+@media (min-width:1440px){
+  .wrap{max-width:1320px;padding:0 48px}
+  .items{gap:22px}
+  .item{padding:23px 26px}
+  .hero-date{font-size:68px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
